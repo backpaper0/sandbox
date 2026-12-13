@@ -1,3 +1,21 @@
 [tools]
 java = "25"
 maven = "3.10"
+
+[tasks."build:image-in-container"]
+run = '''
+DOCKER_SOCKET="/run/user/$(id -u)/docker.sock"
+DOCKER_HOST="unix://${DOCKER_SOCKET}"
+docker run --rm \
+  -e DOCKER_HOST="${DOCKER_HOST}" \
+  -v "${DOCKER_SOCKET}:${DOCKER_SOCKET}" \
+  -v mise-cache:/mise/cache \
+  -v maven-repository:/root/.m2 \
+  -v "${PWD}:/workspace" -w /workspace \
+  ghcr.io/jdx/mise:debian bash -c '
+mise trust
+mise install
+mise exec -- mvn spring-boot:build-image
+'
+'''
+

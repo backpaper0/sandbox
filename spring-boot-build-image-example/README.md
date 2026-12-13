@@ -16,3 +16,4 @@ local     pack-cache-5cbe5692dbc4.launch
 ❯ printf 'index.docker.io/library/demo:0.0.1-SNAPSHOT' | sha256sum | cut -c1-12
 5cbe5692dbc4
 ```
+
