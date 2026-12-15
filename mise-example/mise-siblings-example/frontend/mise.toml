@@ -1,0 +1,12 @@
+[tools]
+node = "lts"
+pnpm = "latest"
+
+[tasks.dev]
+run = "node server.js"
+
+[tasks.fix]
+run = [
+  "pnpm dlx @biomejs/biome format --write",
+  "pnpm dlx @biomejs/biome lint --write",
+]

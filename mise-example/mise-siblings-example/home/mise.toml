@@ -1,0 +1,10 @@
+[tasks.dev]
+depends = ["dev:backend", "dev:frontend"]
+
+[tasks."dev:frontend"]
+dir = "../frontend"
+run = "mise run dev"
+
+[tasks."dev:backend"]
+dir = "../backend"
+run = "mise run dev"

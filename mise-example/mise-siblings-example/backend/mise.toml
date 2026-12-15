@@ -1,0 +1,14 @@
+[tools]
+uv = "latest"
+
+[env]
+UV_MANAGED_PYTHON = "1"
+
+[tasks.dev]
+run = "uv run fastapi dev"
+
+[tasks.fix]
+run = [
+  "uvx ruff format",
+  "uvx ruff check --fix",
+]

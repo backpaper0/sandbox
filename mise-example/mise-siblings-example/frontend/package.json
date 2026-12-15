@@ -1,0 +1,16 @@
+{
+	"name": "frontend",
+	"version": "1.0.0",
+	"scripts": {
+		"dev": "node server.js"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		}
+	},
+	"packageManager": "pnpm@12.29.0",
+	"type": "module"
+}
