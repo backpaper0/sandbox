@@ -1,0 +1,9 @@
+[settings]
+experimental = true
+
+[tools]
+node = "lts"
+
+[tasks.test]
+run = "node main.js"
+matrix = { node = ["22", "24", "26"] }
